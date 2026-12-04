@@ -1,4 +1,4 @@
-电影解说,#genre#DE=1#SC=0
+电影解说,#genre
 影评专员,https://mursor.ottiptv.cc/huya/30311494
 阿斗归来了1,https://mursor.ottiptv.cc/huya/13303478
 阿斗归来了2,https://mursor.ottiptv.cc/huya/29982685
@@ -22,7 +22,7 @@
 驴子爱影视,https://mursor.ottiptv.cc/huya/20380270
 科幻梦工场,https://mursor.ottiptv.cc/huya/15152155
 力哥影視,https://mursor.ottiptv.cc/huya/23419131
-电视剧,#genre#DE=1#SC=0
+电视剧,#genre
 电影最TOP2,https://mursor.ottiptv.cc/huya/29982676
 阿良说美剧,https://mursor.ottiptv.cc/huya/20488841
 泛爱心说剧,https://mursor.ottiptv.cc/huya/14734068
