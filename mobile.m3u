@@ -304,7 +304,7 @@ rtp://225.2.1.135:5000
 rtp://239.0.2.207:5000
 #EXTINF:-1 tvg-name="山东教育" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/山东教育.png" group-title="增值",山东教育
 rtp://225.2.1.152:5000
-#EXTINF:-1 tvg-name="天下足球" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/天下足球.png" group-title="增值",天下足球之夜
+#EXTINF:-1 tvg-name="足球" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/天下足球.png" group-title="增值",天下足球之夜
 rtp://225.2.1.105:5000
 #EXTINF:-1 tvg-name="羽球赛事回顾" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/巅峰体育.png" group-title="增值",羽球赛事回顾
 rtp://239.0.2.1:5000
