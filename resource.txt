@@ -1,4 +1,4 @@
-电影解说,#genre
+电影解说,#genre#
 影评专员,https://mursor.ottiptv.cc/huya/30311494
 阿斗归来了1,https://mursor.ottiptv.cc/huya/13303478
 阿斗归来了2,https://mursor.ottiptv.cc/huya/29982685
@@ -6,7 +6,6 @@
 扁豆看电影2,https://mursor.ottiptv.cc/huya/21059623
 亮哥讲电影1,https://mursor.ottiptv.cc/huya/16144175
 亮哥讲电影2,https://mursor.ottiptv.cc/huya/29982687
-亮哥讲电影3,https://mursor.ottiptv.cc/huya/21059622
 越哥说电影1,https://mursor.ottiptv.cc/huya/15894162
 越哥说电影2,https://mursor.ottiptv.cc/huya/29982680
 电影最TOP,https://mursor.ottiptv.cc/huya/11774959
@@ -22,7 +21,7 @@
 驴子爱影视,https://mursor.ottiptv.cc/huya/20380270
 科幻梦工场,https://mursor.ottiptv.cc/huya/15152155
 力哥影視,https://mursor.ottiptv.cc/huya/23419131
-电视剧,#genre
+电视剧,#genre#
 电影最TOP2,https://mursor.ottiptv.cc/huya/29982676
 阿良说美剧,https://mursor.ottiptv.cc/huya/20488841
 泛爱心说剧,https://mursor.ottiptv.cc/huya/14734068
