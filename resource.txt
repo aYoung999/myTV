@@ -1,6 +1,5 @@
 电影解说,#genre
 影评专员,https://mursor.ottiptv.cc/huya/30311494
-阿斗归来了1,https://cdn.ttvb.eu.org/huya/13303478
 阿斗归来了1,https://mursor.ottiptv.cc/huya/13303478
 阿斗归来了2,https://mursor.ottiptv.cc/huya/29982685
 扁豆看电影1,https://mursor.ottiptv.cc/huya/16028551
