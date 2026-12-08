@@ -1,4 +1,4 @@
-#EXTM3U x-tvg-url="https://gcore.jsdelivr.net/gh/kuke31/xmlgz@main/all.xml.gz"
+#EXTM3U x-tvg-url="https://gcore.jsdelivr.net/gh/kuke31/xmlgz@main/e.xml.gz"
 
 #EXTINF:-1 tvg-name="天津卫视" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/天津卫视.png" group-title="天津",天津卫视
 rtp://225.2.1.111:5000
