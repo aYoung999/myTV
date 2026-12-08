@@ -219,9 +219,9 @@ rtp://239.0.2.228:5000
 rtp://239.0.2.229:5000
 #EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/咪咕体育.png" group-title="咪咕",咪视界4K
 rtp://239.0.2.233:5000
-#EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/BESTV.png" group-title="咪咕",BesTV-93
+#EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/BESTVLIVE.png" group-title="咪咕",BesTV-93
 rtp://225.2.1.93:5000
-#EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/BESTV.png" group-title="咪咕",BesTV-92
+#EXTINF:-1 tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/BESTVLIVE.png" group-title="咪咕",BesTV-92
 rtp://225.2.1.92:5000
 
 #EXTINF:-1 tvg-name="电视指南" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/电视指南.png" group-title="增值",电视指南
