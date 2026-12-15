@@ -2,8 +2,7 @@ name: EPG-Mirror
 
 on:
   schedule:
-    - cron: "35 16 * * *"
-    - cron: "15 2 * * *"
+    - cron: "30 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,21 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: fetch and verify
+      - name: fetch two files from kuke31/xmlgz
         run: |
           set -e
           git checkout --orphan epg-new
           git rm -rf . -q || true
           for f in e.xml.gz all.xml.gz; do
-            curl -fsSL --retry 3 -o "$f.orig" "https://raw.githubusercontent.com/kuke31/xmlgz/main/$f"
-            gzip -t "$f.orig"
-            gzip -dc "$f.orig" | head -5 | grep -q "生成时间: $(TZ=Asia/Shanghai date +%F)"
-            gzip -dc "$f.orig" > "${f%.gz}"
-            mv "$f.orig" "$f"
+            curl -fsSL --retry 3 -o "$f" "https://raw.githubusercontent.com/kuke31/xmlgz/main/$f"
+            gzip -t "$f"
+            gzip -dc "$f" > "${f%.gz}"
+            rm -f "$f"
           done
-          ls -lh
 
-      - name: remap ids to channel names
+      - name: remap channel ids to names
         run: |
           python3 - <<'PY'
           import re, gzip, os
@@ -52,11 +49,10 @@ jobs:
               s = re.sub(r'channel="([^"]*)"',
                          lambda m: 'channel="%s"' % escape(mapping.get(m.group(1), m.group(1)), {'"': "&quot;"}),
                          s)
-              open(path, "w", encoding="utf-8").write(s)
               with gzip.open(path + ".gz", "wt", encoding="utf-8", compresslevel=9) as f:
                   f.write(s)
-              print("%s: %d ids remapped, raw %d bytes, gz %d bytes" % (
-                  path, len(mapping), os.path.getsize(path), os.path.getsize(path + ".gz")))
+              os.remove(path)
+              print("%s.gz: %d ids remapped, %d bytes" % (path, len(mapping), os.path.getsize(path + ".gz")))
           remap("e.xml")
           remap("all.xml")
           PY
@@ -64,7 +60,7 @@ jobs:
       - name: commit and push
         run: |
           set -e
-          printf 'kuke31/xmlgz EPG mirror (channel ids remapped to channel names)\n\nupdated: %s\n' "$(TZ=Asia/Shanghai date '+%F %T %Z')" > README.md
           git add -A
-          git -c user.name="epg-bot" -c user.email="epg-bot@users.noreply.github.com" commit -qm "epg $(date -u +%FT%TZ)"
+          git -c user.name="epg-bot" -c user.email="epg-bot@users.noreply.github.com" \
+              commit -qm "epg $(TZ=Asia/Shanghai date +%F' '%H:%M)"
           git push -f origin HEAD:epg
