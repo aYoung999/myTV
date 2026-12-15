@@ -1,0 +1,36 @@
+name: EPG-Mirror
+
+on:
+  schedule:
+    - cron: "35 16 * * *"
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch and verify
+        run: |
+          set -e
+          git checkout --orphan epg-new
+          git rm -rf . -q || true
+          for f in e.xml.gz all.xml.gz; do
+            curl -fsSL --retry 3 -o "$f" "https://raw.githubusercontent.com/kuke31/xmlgz/main/$f"
+            gzip -t "$f"
+            gzip -dc "$f" | head -5 | grep -q "生成时间: $(TZ=Asia/Shanghai date +%F)"
+          done
+          ls -lh
+
+      - name: commit and push
+        run: |
+          set -e
+          printf 'kuke31/xmlgz EPG mirror\n\nupdated: %s\n' "$(TZ=Asia/Shanghai date '+%F %T %Z')" > README.md
+          git add -A
+          git -c user.name="epg-bot" -c user.email="epg-bot@users.noreply.github.com" commit -qm "epg $(date -u +%FT%TZ)"
+          git push -f origin HEAD:epg
