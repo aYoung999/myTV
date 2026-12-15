@@ -21,17 +21,50 @@ jobs:
           git checkout --orphan epg-new
           git rm -rf . -q || true
           for f in e.xml.gz all.xml.gz; do
-            curl -fsSL --retry 3 -o "$f" "https://raw.githubusercontent.com/kuke31/xmlgz/main/$f"
-            gzip -t "$f"
-            gzip -dc "$f" | head -5 | grep -q "生成时间: $(TZ=Asia/Shanghai date +%F)"
-            gzip -dc "$f" > "${f%.gz}"
+            curl -fsSL --retry 3 -o "$f.orig" "https://raw.githubusercontent.com/kuke31/xmlgz/main/$f"
+            gzip -t "$f.orig"
+            gzip -dc "$f.orig" | head -5 | grep -q "生成时间: $(TZ=Asia/Shanghai date +%F)"
+            gzip -dc "$f.orig" > "${f%.gz}"
+            mv "$f.orig" "$f"
           done
           ls -lh
+
+      - name: remap ids to channel names
+        run: |
+          python3 - <<'PY'
+          import re, gzip, os
+          from xml.sax.saxutils import escape, unescape
+
+          def remap(path):
+              s = open(path, encoding="utf-8").read()
+              mapping = {}
+              def ch(m):
+                  cid, body = m.group(1), m.group(2)
+                  n = re.search(r"<display-name[^>]*>([^<]*)</display-name>", body)
+                  if not n:
+                      return m.group(0)
+                  name = unescape(n.group(1)).strip()
+                  if not name:
+                      return m.group(0)
+                  mapping[cid] = name
+                  return '<channel id="%s">%s</channel>' % (escape(name, {'"': "&quot;"}), body)
+              s = re.sub(r'<channel id="([^"]*)">(.*?)</channel>', ch, s, flags=re.S)
+              s = re.sub(r'channel="([^"]*)"',
+                         lambda m: 'channel="%s"' % escape(mapping.get(m.group(1), m.group(1)), {'"': "&quot;"}),
+                         s)
+              open(path, "w", encoding="utf-8").write(s)
+              with gzip.open(path + ".gz", "wt", encoding="utf-8", compresslevel=9) as f:
+                  f.write(s)
+              print("%s: %d ids remapped, raw %d bytes, gz %d bytes" % (
+                  path, len(mapping), os.path.getsize(path), os.path.getsize(path + ".gz")))
+          remap("e.xml")
+          remap("all.xml")
+          PY
 
       - name: commit and push
         run: |
           set -e
-          printf 'kuke31/xmlgz EPG mirror\n\nupdated: %s\n' "$(TZ=Asia/Shanghai date '+%F %T %Z')" > README.md
+          printf 'kuke31/xmlgz EPG mirror (channel ids remapped to channel names)\n\nupdated: %s\n' "$(TZ=Asia/Shanghai date '+%F %T %Z')" > README.md
           git add -A
           git -c user.name="epg-bot" -c user.email="epg-bot@users.noreply.github.com" commit -qm "epg $(date -u +%FT%TZ)"
           git push -f origin HEAD:epg
