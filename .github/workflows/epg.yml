@@ -24,6 +24,7 @@ jobs:
             curl -fsSL --retry 3 -o "$f" "https://raw.githubusercontent.com/kuke31/xmlgz/main/$f"
             gzip -t "$f"
             gzip -dc "$f" | head -5 | grep -q "生成时间: $(TZ=Asia/Shanghai date +%F)"
+            gzip -dc "$f" > "${f%.gz}"
           done
           ls -lh
 
