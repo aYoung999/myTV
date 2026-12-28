@@ -1,4 +1,4 @@
-电影解说,#genre#,DE=1#
+电影解说,#genre#
 阿斗归来了1,https://live.metshop.top/huya/13303478
 阿斗归来了2,https://live.metshop.top/huya/29982685
 扁豆看电影1,https://live.metshop.top/huya/16028551
