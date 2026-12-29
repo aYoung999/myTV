@@ -1,4 +1,4 @@
-电影解说,#genre#
+电影解说,#genre#,DE=1#
 阿斗归来了1,https://live.metshop.top/huya/13303478
 阿斗归来了2,https://live.metshop.top/huya/29982685
 扁豆看电影1,https://live.metshop.top/huya/16028551
@@ -8,13 +8,13 @@
 越哥说电影1,https://live.metshop.top/huya/15894162
 越哥说电影2,https://live.metshop.top/huya/29982680
 止戈电影,https://live.metshop.top/huya/19863777
-鱼丸电影,https://live.metshop.top/huya/16615910
 小川侃电影,https://live.metshop.top/huya/15870999
+大象放映室,https://live.metshop.top/huya/21277391
 科幻梦工场,https://live.metshop.top/huya/15152155
 小丑讲电影,https://live.metshop.top/huya/16857432
+涵哥评电影,https://live.metshop.top/huya/16865726
+鱼丸电影,https://live.metshop.top/huya/16615910
 辟哥影视,https://live.metshop.top/huya/27653235
 君陌观影,https://live.metshop.top/huya/29420446
 力哥影視,https://live.metshop.top/huya/23419131
-涵哥评电影,https://live.metshop.top/huya/16865726
-大象放映室,https://live.metshop.top/huya/21277391
-阿良说美剧,https://live.metshop.top/huya/20488841
+阿良说剧,https://live.metshop.top/huya/20488841
