@@ -1,0 +1,63 @@
+# 放到仓库的 .github/workflows/yangshipin-epg.yml
+# 配套脚本放在 scripts/yangshipin_epg.py
+#
+# 设计说明：
+#   1. 本工作流必须留在默认分支（main），GitHub 的 schedule 只认默认分支上的工作流。
+#   2. 生成的节目单不写进 main，而是每次「孤儿提交 + 强制推送」到 epg 分支，
+#      保证 epg 分支永远只有 1 个提交，仓库体积不随天数增长。
+#   3. 播放器读 epg 分支里的 yangshipin.xml。
+
+name: 央视频 EPG
+
+on:
+  schedule:
+    # cron 按 UTC 计时：02:30 UTC = 北京时间 10:30
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yangshipin-epg
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 检出 main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 抓取并生成 XMLTV
+        env:
+          OUT: yangshipin.xml
+          EXTRA_DAYS: '1'
+          GZIP: '1'
+        run: python scripts/yangshipin_epg.py
+        # 一条节目都没抓到时脚本以退出码 1 结束，后面的发布步骤不会执行
+
+      - name: 发布到 epg 分支
+        run: |
+          set -e
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan epg-publish
+          git rm -rf --cached . > /dev/null
+          git add -f yangshipin.xml yangshipin.xml.gz
+          git commit -m "epg: 央视频节目单 $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push --force origin epg-publish:epg
+
+      - name: 结果概览
+        if: always()
+        run: |
+          ls -lh yangshipin.xml* || true
